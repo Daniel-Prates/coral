@@ -83,6 +83,18 @@
       "playback": "audios/playback"
     }
   },
+    {
+    "numero": "20",
+    "titulo": "Nome de Amor",
+    "audios": {
+      "soprano": "audios/20_nome_de_amor_soprano.ogg",
+      "contralto": "audios/20_nome_de_amor_contralto.ogg",
+      "tenor": "audios/20_nome_de_amor_tenor.ogg",
+      "baixo": "audios/20_nome_de_amor_baixo.ogg",
+      "demonstração": "audios/20_nome_de_amor.opus",
+      "playback": "audios/22_gloria_playback.mp3"
+    }
+  },
   {
     "numero": "22",
     "titulo": "Glória",

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400..900&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Shalimar&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400..900&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Shalimar&display=swap");
 body {
   transition: background-color 1s ease !important;
 }
@@ -192,4 +192,126 @@ body.body-playback {
 
 .botao-download:hover {
   background-color: #0369a1;
+}
+
+/*ESTILO POPUP*/
+/* ===== Pop-up de avisos ===== */
+#meumodal {
+  width: min(92vw, 420px);
+  max-height: 88vh;
+  padding: 34px 28px 28px;
+  border: 1px solid #a9863f;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      ellipse 320px 160px at 50% 0,
+      rgba(6, 75, 20, 0.55),
+      transparent
+    ),
+    #081a0d;
+  color: #f1ece0;
+  text-align: center;
+  overflow-y: auto;
+  box-shadow:
+    0 0 0 6px rgba(212, 176, 98, 0.06),
+    0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* filete dourado no topo */
+#meumodal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d4b062, transparent);
+}
+
+#meumodal[open] {
+  animation: modal-entra 0.3s ease-out;
+}
+#meumodal::backdrop {
+  background: rgba(1, 8, 3, 0.75);
+  backdrop-filter: blur(4px);
+}
+#meumodal[open]::backdrop {
+  animation: modal-fundo 0.3s ease-out;
+}
+
+/* Título */
+#titulopopup {
+  margin: 0;
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  font-size: 1.45rem;
+  letter-spacing: 0.06em;
+  color: #d4b062;
+}
+/* ornamento abaixo do título */
+#titulopopup::after {
+  content: "❖";
+  display: block;
+  margin: 12px 0 18px;
+  font-size: 0.8rem;
+  color: #a9863f;
+}
+
+/* Recado */
+#recadopopup {
+  margin: 0 0 26px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.9;
+}
+
+/* Botão OK */
+#fecharmodal {
+  min-width: 140px;
+  padding: 12px 32px;
+  border: 0;
+  border-radius: 999px;
+  background: #d4b062;
+  color: #020f05;
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    transform 0.15s;
+}
+#fecharmodal:hover {
+  background: #e2c27a;
+}
+#fecharmodal:active {
+  transform: scale(0.97);
+}
+#fecharmodal:focus-visible {
+  outline: 2px solid #f1ece0;
+  outline-offset: 3px;
+}
+
+/* impede a página de rolar por trás do pop-up */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@keyframes modal-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+@keyframes modal-fundo {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #meumodal[open],
+  #meumodal[open]::backdrop {
+    animation: none;
+  }
 }

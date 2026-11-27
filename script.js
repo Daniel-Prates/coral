@@ -193,3 +193,17 @@ fetch('playbacks.json')
       `).join('');
   })
   .catch(error => console.error('Erro ao carregar o repertório:', error));
+
+ //POPUP
+//POPUP
+window.addEventListener('DOMContentLoaded', () => {
+  const modal = document.querySelector('#meumodal');
+
+  // Abre o pop-up automaticamente assim que a página carrega
+  modal.showModal();
+
+  // Fecha o pop-up ao clicar no botão OK
+  document.querySelector('#fecharmodal').addEventListener('click', () => {
+    modal.close();
+  });
+});
