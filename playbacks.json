@@ -55,6 +55,13 @@
       "playback": "audios/playback"
     }
   },
+    {
+    "numero": "20",
+    "titulo": "Nome de amor",
+    "audios": {
+      "playback": "audios/20_nome_de_amor_playback.mp3"
+    }
+  },
   {
     "numero": "22",
     "titulo": "Glória",
